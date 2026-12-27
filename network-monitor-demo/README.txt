@@ -1,0 +1,1 @@
+Browser-only simulated Network Security Monitor. Copy the network-monitor-demo folder to your portfolio root. Includes a generated decorative map image; approximate markers are simulated. Visual in this file was generated with Microsoft Copilot.

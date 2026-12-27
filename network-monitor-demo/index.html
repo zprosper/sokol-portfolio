@@ -1,0 +1,259 @@
+<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Network Security Monitor v1.0</title><style>body{margin:0;background:radial-gradient(circle at 60% 20%,#163e5b,#061221 70%);color:#e9f8ff;font:15px Segoe UI,Arial}.layout{display:grid;grid-template-columns:230px 1fr;min-height:100vh}aside{background:#061629bd;border-right:1px solid #4ed5ff44;padding:25px}main{padding:26px}.glass{border:1px solid #72cfff55;background:linear-gradient(140deg,#1c4a6666,#0c243b99);backdrop-filter:blur(16px);box-shadow:0 15px 35px #0004,inset 0 1px #ffffff1c;border-radius:19px;padding:20px}h1{font-size:26px}small{color:#9fc4d8}.nav{padding:13px 6px;color:#bde8ff;border-bottom:1px solid #ffffff12}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0}.cards strong{display:block;font-size:30px;margin:12px 0}.stage{display:grid;grid-template-columns:2fr 1fr;gap:16px}.globe{height:350px;display:grid;place-items:center;position:relative}.earth{width:285px;height:285px;border-radius:50%;display:grid;place-items:center;font-size:240px;line-height:1;background:radial-gradient(circle at 30% 20%,#4ce2f7,#0c3556 60%,#021120);box-shadow:inset -35px -20px 45px #000b,0 0 55px #21cbff55;user-select:none;transition:transform .15s}.arcs{position:absolute;inset:20% 15%;border-top:2px solid #57edff;border-radius:50%;transform:rotate(-12deg);pointer-events:none;filter:drop-shadow(0 0 9px cyan)}button,input{background:#102f49;color:#fff;border:1px solid #55d7ff66;padding:10px 14px;border-radius:10px;cursor:pointer}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:12px;border-bottom:1px solid #5b9bbb33}th{color:#9fc4d8}tr{cursor:pointer}.muted{color:#a5c2d4}.warn{color:#f4c479}#details{line-height:2}@media(max-width:950px){.layout{grid-template-columns:1fr}aside{display:none}.stage{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}#earth{width:min(100%,410px);height:auto;aspect-ratio:1;border-radius:50%;background:transparent;touch-action:none;cursor:grab}.globe{height:430px}.arcs{display:none}.nav{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #ffffff12;border-radius:8px;cursor:pointer;font:inherit}.nav:hover,.nav.active{background:#1e73934f;color:white}.view-title{font-size:23px;margin:0 0 14px}.hide{display:none!important}.empty{color:#9fc4d8;padding:20px}.data-table{max-height:65vh;overflow:auto}#menu-toggle{position:sticky;top:10px;z-index:30;margin-bottom:12px;background:#0d3a58;border:1px solid #48dfff;color:#e5faff;box-shadow:0 0 20px #28caff33}#drawer{position:fixed;z-index:40;left:0;top:0;bottom:0;width:245px;overflow:auto;transform:translateX(-110%);transition:transform .28s ease;background:#071c31f4;box-shadow:15px 0 40px #0008}#drawer.open{transform:translateX(0)}.layout{display:block}main{max-width:1700px;margin:auto}.glass{box-shadow:0 18px 55px #0005,inset 0 1px #ffffff26}.globe{height:490px}#earth{filter:drop-shadow(0 0 40px #18caff70)}.selected{background:#14698788!important;outline:1px solid #56e4ff}.legend{display:flex;gap:15px;flex-wrap:wrap;color:#a7cee3;font-size:13px;margin:10px 0}.chip{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}#geo-hint{font-size:13px;color:#a6cce2}@media(max-width:950px){#drawer{display:block}} .connections-panel{padding:16px 20px;max-width:100%}.connections-scroll{height:270px;max-height:34vh;overflow:auto;border:1px solid #4c9bc644;border-radius:12px;background:#071c2b66;scrollbar-color:#3c96b6 #0a2031}.connections-scroll thead th{position:sticky;top:0;z-index:2;background:#12354b;box-shadow:0 1px #6acfff44}.connections-scroll td,.connections-scroll th{padding:10px 12px}.connections-scroll tbody tr:hover{background:#1e678544}.connections-panel input{width:min(280px,42vw);position:sticky}.connections-panel h2{margin:8px 0 15px}.stage{align-items:stretch}.selected{background:#14698788!important;outline:1px solid #56e4ff}.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.cards .glass{padding:12px 16px}.cards strong{font-size:25px;margin:4px 0}.stage{grid-template-columns:minmax(0,1.8fr) minmax(260px,.85fr);gap:12px}.stage>.glass{padding:14px 18px}.globe{height:auto;min-height:0;margin:6px 0}#earth{width:100%;max-width:none;height:auto;aspect-ratio:1100/530;border-radius:12px;border:1px solid #48b9df66;filter:none;cursor:grab}.connections-panel{margin-top:12px!important}.connections-scroll{height:195px;max-height:25vh}.connections-panel h2{font-size:18px}.legend{margin:6px 0}main{padding:14px 20px}.warn{font-size:12px;margin:8px 0}h1{font-size:22px}h2{font-size:20px;margin:8px 0}#geo-hint{font-size:12px}@media(max-width:900px){.stage{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}} 
+.filterbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.filterbar button{padding:7px 12px;font-size:13px}.filterbar button[aria-pressed="true"]{background:#176486;border-color:#59e5ff;box-shadow:0 0 0 1px #50eaff55}.help-btn{font-size:13px;padding:6px 11px;margin-left:12px}.help-panel{margin:12px 0;padding:15px 18px;border-radius:13px;background:#071c31e8;border:1px solid #4fd4ff77;line-height:1.6;color:#cde8f8}.help-panel h3{margin:4px 0 6px;color:#fff}.help-panel p{margin:6px 0 12px}.help-panel ul{margin:4px 0 8px;padding-left:20px}.help-panel[hidden]{display:none}.unknown-tag{color:#ffcf8d;font-size:12px}.tooltip{cursor:help;border-bottom:1px dotted #9fc4d8}.connections-panel .filterbar{margin-top:4px}button:focus-visible{outline:2px solid #6df4ff;outline-offset:2px}
+
+/* RC2.16: live connections take visual priority */
+.stage{grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:10px;align-items:start}
+.stage>.glass{padding:11px 15px;min-width:0}
+.stage h2{font-size:17px;margin:3px 0 6px}
+.stage h3{font-size:15px;margin:8px 0 3px}
+.stage p{margin:5px 0;font-size:12px;line-height:1.4}
+.stage small{font-size:12px}
+.stage .legend{font-size:12px;margin:4px 0}
+.globe{margin:2px auto 4px;width:100%;height:auto;display:flex;justify-content:center}
+#earth{display:block;width:min(100%,620px);height:auto;aspect-ratio:1100/530}
+.stage #details{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.stage #geo-status{font-size:12px}
+.stage .help-btn{font-size:11px;padding:5px 8px}
+.connections-panel{margin-top:9px!important;padding:12px 16px}
+.connections-scroll{height:390px;max-height:52vh}
+.connections-scroll td,.connections-scroll th{padding:7px 10px;font-size:13px}
+.cards{margin:8px 0;gap:8px}.cards .glass{padding:8px 12px}.cards strong{font-size:22px}
+@media(max-width:900px){.stage{grid-template-columns:1fr}.connections-scroll{height:320px;max-height:48vh}}
+
+/* RC2.16: smaller map card and floating, non-reflow help */
+.stage{grid-template-columns:minmax(0,1.15fr) minmax(310px,1fr);align-items:start}
+.stage>section:first-child{padding:10px 12px 8px}
+.stage>section:first-child h2{margin:2px 0 4px;font-size:16px}
+.stage>section:first-child small{font-size:11px}
+.stage .legend{margin:3px 0;font-size:11px;gap:9px}
+.stage .globe{margin:3px auto;max-width:520px}
+.stage #earth{width:min(100%,520px);height:auto}
+.stage>section:first-child>div:last-child{margin:3px 0 0}
+.stage #plus,.stage #minus,.stage #reset{padding:5px 10px;font-size:12px}
+.help-panel{position:fixed!important;z-index:10010;width:min(380px,calc(100vw - 28px));max-height:min(460px,70vh);overflow:auto;box-sizing:border-box;box-shadow:0 20px 60px #000b,0 0 0 1px #6cdaff66;backdrop-filter:blur(22px);margin:0!important}
+.help-panel[hidden]{display:none!important}
+.help-btn[aria-expanded="true"]{background:#1c6985}
+@media(max-width:900px){.stage{grid-template-columns:1fr}}
+
+/* RC2.16: approved product-style overview */
+body{background:radial-gradient(circle at 25% 0%,#173d58,#071727 68%)}
+.glass{box-shadow:0 8px 28px #0005,inset 0 1px #ffffff21;border-color:#64c8ed75}
+.cards .glass{position:relative;min-height:65px;padding:10px 15px 8px 70px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.kpi-icon{position:absolute;left:18px;top:16px;font-size:33px;line-height:1;color:#64e6f3;text-shadow:0 0 14px #36e7ff55}
+.cards .glass:nth-child(2) .kpi-icon{color:#ad9bff}.cards .glass:nth-child(4) .kpi-icon{color:#6cf3b2}
+.kpi-label{font-size:13px;color:#d4eafa}.cards strong{font-size:25px;margin:3px 0 0}
+.stage{grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:12px}
+.stage>section:first-child{padding:11px 14px 10px}
+.stage .globe{max-width:660px}.stage #earth{width:min(100%,660px)}
+.stage>section:nth-child(2){padding:13px 17px}
+.stage #details{font-size:13px;line-height:1.4}
+.detail-line{display:grid;grid-template-columns:minmax(90px,36%) minmax(0,1fr);gap:9px;align-items:center;padding:6px 2px;border-bottom:1px solid #6ccfff22}
+.detail-line>span:first-child{font-weight:600;color:#d9efff}.detail-line>span:last-child{overflow-wrap:anywhere;color:#f2fbff}
+.detail-note{font-size:11px;color:#a7cbdc;margin:8px 0}
+.status-pill{display:inline-block;padding:3px 10px;border:1px solid;border-radius:999px;font-size:11px;font-weight:650;white-space:nowrap}
+.status-pill.good{background:#0b694d55;border-color:#4ce6a5;color:#8dffd0}.status-pill.listening{background:#956a1755;border-color:#efc36c;color:#ffe2a6}.status-pill.neutral{background:#174c8255;border-color:#56baff;color:#9bd9ff}.status-pill.other{background:#5d4c7855;border-color:#b9a1ed;color:#e2d3ff}
+.connections-panel{border-color:#68d4ff99;padding:13px 15px}.connections-panel h2{font-size:21px}
+.connections-scroll{height:390px;max-height:52vh}.connections-scroll tbody tr{transition:background .16s}.connections-scroll tbody tr:hover{background:#205c78aa}
+.connections-scroll td,.connections-scroll th{padding:10px 12px}.connections-scroll th{color:#d7edfc}
+.app-cell{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.app-badge{width:27px;height:27px;border-radius:8px;display:inline-grid;place-items:center;font-weight:750;font-size:16px;flex-shrink:0;background:#24587a;color:white;box-shadow:0 0 8px #0005}
+.app-badge.cloud{background:linear-gradient(135deg,#1167bb,#39c6ff)}.app-badge.chrome{background:conic-gradient(#e74e46 0 33%,#f2c348 33% 66%,#42b97a 66%);color:#073d61}.app-badge.edge{background:linear-gradient(135deg,#25c8aa,#117bd3)}.app-badge.teams{background:#6458be}.app-badge.spotify{background:#1db954;color:#082819}.app-badge.windows{background:#1479b6}.app-badge.outlook{background:#1675c9}.app-badge.github{background:#454c6b}.app-badge.copilot{background:linear-gradient(135deg,#6a69fa,#19c9cb)}.app-badge.firefox{background:linear-gradient(135deg,#ff8c32,#8d5de5)}
+.location-cell{color:#b6e8f4}.observed-cell{color:#b3cfe0;white-space:nowrap}
+#nav .nav{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #ffffff12;background:transparent;color:#bde8ff;border-radius:7px}
+#nav .nav.active,#nav .nav:hover{background:#1d6a89a6;border:1px solid #74e3ff;color:#fff}
+@media(max-width:950px){.stage{grid-template-columns:1fr}.connections-scroll{height:340px}}
+
+/* RC2.16: fixed-height overview and modal details drawer */
+.cards{margin:8px 0 10px;gap:9px}
+.cards .glass{min-height:0;height:60px;box-sizing:border-box;padding:7px 12px 6px 62px}
+.cards .kpi-icon{left:15px;top:13px;font-size:27px}.cards .kpi-label{font-size:12px}.cards strong{font-size:23px;line-height:1;margin:2px 0}
+.stage{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);align-items:stretch;gap:12px;height:288px;min-height:0}
+.stage>section{height:288px;box-sizing:border-box;min-height:0;overflow:hidden}
+.stage>section:first-child{display:flex;flex-direction:column;align-items:stretch;padding:10px 13px 7px}
+.stage>section:first-child .globe{flex:1 1 auto;min-height:0;max-height:198px;margin:3px auto;display:flex;align-items:center}
+.stage>section:first-child #earth{max-width:100%;max-height:198px;width:auto;height:100%;aspect-ratio:1100/530;object-fit:contain}
+.stage>section:first-child .legend{margin:2px 0;font-size:11px}
+.stage>section:first-child>div:last-child{flex:0 0 auto}
+.stage>section:nth-child(2){display:flex;flex-direction:column;overflow:hidden;padding:11px 15px}
+.stage #details{flex:0 1 auto;min-height:0;overflow:auto;font-size:12px}
+.stage .detail-line{padding:3px 1px;grid-template-columns:minmax(82px,36%) minmax(0,1fr)}
+.stage #full-details{align-self:flex-start;padding:6px 10px;margin:7px 0 4px;font-size:12px}
+.stage #full-details:disabled{opacity:.45;cursor:not-allowed}
+.stage #geo-hint,.stage #geo-status{font-size:11px;line-height:1.35;margin:3px 0}
+.stage h3{font-size:13px;margin:4px 0 1px}
+.stage>section:nth-child(2)>p:last-child{font-size:10px;line-height:1.3;margin:3px 0}
+.connections-panel{margin-top:10px!important}
+.connections-scroll{height:clamp(260px,calc(100vh - 540px),650px);max-height:none}
+.drawer-backdrop{position:fixed;inset:0;background:#020b16a6;z-index:12000;backdrop-filter:blur(3px)}
+.drawer-backdrop[hidden],.details-drawer[hidden]{display:none!important}
+.details-drawer{position:fixed;right:0;top:0;bottom:0;width:min(440px,calc(100vw - 24px));box-sizing:border-box;z-index:12001;background:linear-gradient(150deg,#183e59f5,#061727fc);border-left:1px solid #6ed7faaa;box-shadow:-22px 0 70px #000a;padding:22px;overflow:auto;backdrop-filter:blur(25px)}
+.drawer-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.drawer-header h2{margin:0}.details-drawer .detail-line{padding:11px 2px;grid-template-columns:125px minmax(0,1fr)}
+.details-drawer .muted{font-size:12px;line-height:1.6;margin-top:20px}
+@media(max-width:950px){.stage{grid-template-columns:1fr;height:auto}.stage>section{height:288px}.connections-scroll{height:350px}}
+
+/* RC2.16: full-bleed map with overlay heading, legend and controls */
+.stage>.map-panel{position:relative!important;isolation:isolate;padding:0!important;overflow:hidden!important;background:#071e31;border:1px solid #5ec8e99c}
+.map-panel .globe{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;z-index:0;overflow:hidden}
+.map-panel #earth{display:block!important;position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important;object-fit:fill!important;filter:saturate(1.18) brightness(.85)}
+.map-panel::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,#06192bee 0%,#06192bd0 18%,transparent 48%,transparent 74%,#06192bc9 100%)}
+.map-panel>h2{position:absolute;left:17px;top:11px;z-index:2;margin:0!important;font-size:18px!important;display:flex;gap:10px;align-items:center}
+.map-panel>small{position:absolute;left:18px;top:48px;z-index:2;font-size:11px;color:#d1ecfb}
+.map-panel>.legend{position:absolute;left:17px;top:71px;z-index:2;display:flex;flex-wrap:wrap;gap:11px;margin:0!important;font-size:11px;color:#d7effc}
+.map-panel>div:last-child{position:absolute;right:14px;bottom:12px;z-index:2;margin:0!important;display:flex;gap:5px}
+.map-panel #plus,.map-panel #minus,.map-panel #reset{padding:6px 10px;background:#08263de0;backdrop-filter:blur(12px);border:1px solid #65d4ff8c}
+.map-panel .help-btn{background:#0b314bcc;backdrop-filter:blur(14px)}
+@media(max-width:650px){.map-panel>.legend{top:80px;gap:6px}.map-panel>h2{font-size:15px!important}.map-panel>small{top:45px}}
+
+/* RC2.16: clickable sortable table headers */
+.connections-scroll .sort-head{display:inline-flex;align-items:center;gap:6px;padding:2px 3px;border:0;background:transparent;color:inherit;font:inherit;font-weight:650;border-radius:4px;white-space:nowrap}
+.connections-scroll .sort-head:hover,.connections-scroll .sort-head:focus-visible{color:#65ecff;background:#2c6e8955}
+.connections-scroll th[aria-sort="ascending"] .sort-head,.connections-scroll th[aria-sort="descending"] .sort-head{color:#70efff}
+.sort-arrow{font-size:11px;color:#7bb5cf;min-width:11px}
+.connections-scroll th[aria-sort="ascending"] .sort-arrow,.connections-scroll th[aria-sort="descending"] .sort-arrow{color:#67e9ff}
+.demo-badge{position:fixed;right:14px;bottom:14px;z-index:13000;background:#082b42ee;border:1px solid #4ee6e0;border-radius:12px;padding:9px 14px;color:#aefbf2;font-size:12px;box-shadow:0 8px 25px #0009}.demo-badge a{color:#fff} @media(max-width:600px){.demo-badge{font-size:10px;max-width:75vw}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><div class="layout"><aside id="drawer"><h2>◈ Network Security<br>Monitor</h2><small>v1.0 • Interactive Demo</small><div id="nav"></div></aside><main><button id="menu-toggle" aria-controls="drawer" aria-expanded="false">☰ Menu</button><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h1>Overview</h1><small>Live Network Activity &amp; Geographic Traffic</small></div><div><span id="status">Connecting...</span> <button id="pause">Pause monitoring</button></div></div><p class="warn">DEMO MODE • All connections, locations, and histories are simulated. No network information is collected from your device.</p><div id="overview"><div class="cards"><div class="glass"><span class="kpi-icon" aria-hidden="true">◇</span><span class="kpi-label">Connections</span><strong id="count">0</strong></div><div class="glass"><span class="kpi-icon" aria-hidden="true">▣</span><span class="kpi-label">Applications</span><strong id="apps">0</strong></div><div class="glass"><span class="kpi-icon" aria-hidden="true">◎</span><span class="kpi-label">Destinations</span><strong id="dest">0</strong></div><div class="glass"><span class="kpi-icon" aria-hidden="true">▤</span><span class="kpi-label">Recorded scans</span><strong id="scans">0</strong></div></div><div class="stage"><section class="glass map-panel"><h2>Live Geographic Traffic Map <button class="help-btn" data-help="Live Traffic Globe" aria-expanded="false" aria-controls="help-map">ⓘ Understand</button></h2><div id="help-map" class="help-panel" hidden></div><small>Select a simulated connection to highlight its approximate location</small><div class="legend"><span><i class="chip" style="background:#36e9ff"></i>Observed endpoints</span><span><i class="chip" style="background:#ffb86b"></i>Selected endpoint</span><span><i class="chip" style="background:#bb8cff"></i>Direction unverified</span></div><div class="globe" id="wrap"><canvas id="earth" width="1100" height="530" aria-label="Geographic world map"></canvas></div><div style="text-align:center"><button id="plus">＋</button> <button id="minus">－</button> <button id="reset">Reset</button></div></section><section class="glass"><h2>Selected Connection</h2><div id="details" class="muted">Select a row below</div><button id="full-details" type="button" disabled aria-haspopup="dialog">View full details ↗</button><hr style="border-color:#4fcfff44"><p id="geo-hint">Markers show approximate remote endpoint locations. No directional traffic paths are inferred.</p><h3>Geographic Activity</h3><p class="muted" id="geo-status">Checking offline geolocation...</p><p class="muted">Public IP locations are approximate. Private and unknown endpoints are not plotted. Select a connection to focus its mapped marker.</p></section></div><section class="glass connections-panel" style="margin-top:16px"><div style="display:flex;justify-content:space-between"><h2>Live Connections <button class="help-btn" data-help="Live Connections" aria-expanded="false" aria-controls="help-connections">ⓘ Understand</button></h2><input id="search" placeholder="Search..." aria-label="Search"></div><div id="help-connections" class="help-panel" hidden></div><div class="filterbar" role="group" aria-label="Connection identification filters"><button data-filter="identified" aria-pressed="true">Identified <span id="known-count">0</span></button><button data-filter="unidentified" aria-pressed="false">Unidentified <span id="unknown-count">0</span></button><button data-filter="all" aria-pressed="false">All <span id="all-count">0</span></button></div><div class="connections-scroll"><table><thead><tr><th data-sort="application" aria-sort="none"><button type="button" class="sort-head" data-sort-button="application" aria-label="Sort by Application">Application <span class="sort-arrow" aria-hidden="true">↕</span></button></th><th data-sort="protocol" aria-sort="none"><button type="button" class="sort-head" data-sort-button="protocol" aria-label="Sort by Protocol">Protocol <span class="sort-arrow" aria-hidden="true">↕</span></button></th><th data-sort="local" aria-sort="none"><button type="button" class="sort-head" data-sort-button="local" aria-label="Sort by Local Address">Local Address <span class="sort-arrow" aria-hidden="true">↕</span></button></th><th data-sort="remote" aria-sort="none"><button type="button" class="sort-head" data-sort-button="remote" aria-label="Sort by Remote Address">Remote Address <span class="sort-arrow" aria-hidden="true">↕</span></button></th><th data-sort="location" aria-sort="none"><button type="button" class="sort-head" data-sort-button="location" aria-label="Sort by Location">Location <span class="sort-arrow" aria-hidden="true">↕</span></button></th><th data-sort="status" aria-sort="none"><button type="button" class="sort-head" data-sort-button="status" aria-label="Sort by Status">Status <span class="sort-arrow" aria-hidden="true">↕</span></button></th><th data-sort="observed" aria-sort="none"><button type="button" class="sort-head" data-sort-button="observed" aria-label="Sort by Observed">Observed <span class="sort-arrow" aria-hidden="true">↕</span></button></th></tr></thead><tbody id="rows"></tbody></table></div></section></div><section id="page" class="glass hide"><h2 class="view-title"><span id="page-title"></span> <button class="help-btn" data-help="page" aria-expanded="false" aria-controls="help-page">ⓘ Understand this page</button></h2><div id="help-page" class="help-panel" hidden></div><div id="page-info" class="muted"></div><div id="protection-panel" class="glass hide" style="padding:18px;margin:14px 0"><h3>Database Protection</h3><p id="protection-status" class="muted">Loading backup status...</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" data-protect="verify">Verify Database</button><button type="button" data-protect="backup">Backup Now</button><button type="button" data-protect="recovery-test">Recovery Test</button></div><p id="protection-result" aria-live="polite"></p><div id="protection-history" class="muted"></div></div><div class="data-table"><table><thead id="page-head"></thead><tbody id="page-body"></tbody></table></div></section></main></div><div id="details-backdrop" class="drawer-backdrop" hidden></div><aside id="details-drawer" class="details-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden><div class="drawer-header"><h2 id="drawer-title">Connection details</h2><button id="close-details" type="button" aria-label="Close connection details">✕</button></div><div id="drawer-content"></div><p class="muted">Geographic locations are approximate. Connection status is not a security rating.</p></aside><div class="demo-badge">SIMULATED DATA · No device monitoring · <a href="../network-security.html">Project page ↗</a></div><script src="demo-data.js"></script><script>const nav=['Overview','Connection History','Application Intelligence','New Destinations','Network Interfaces','Application Profile','Destination Intelligence','Behavior Baselines','Application Behavior','Monitoring Sessions','Settings'];document.getElementById('nav').innerHTML=nav.map(n=>'<button class="nav" type="button" data-view="'+n+'">◈ '+n+'</button>').join('');let data=[],selectedKey=null,selectedRemote=null;
+const earth=document.getElementById('earth');let points=[],land=[],visible=[];
+let zoom=1,panX=0,panY=0,dragX=null,dragY=null;
+function transform(){drawMap()}
+const wrap=document.getElementById('wrap');
+wrap.onpointerdown=e=>{dragX=e.clientX;dragY=e.clientY;wrap.setPointerCapture(e.pointerId)};
+wrap.onpointermove=e=>{if(dragX!==null){panX+=(e.clientX-dragX)*earth.width/earth.getBoundingClientRect().width;panY+=(e.clientY-dragY)*earth.height/earth.getBoundingClientRect().height;dragX=e.clientX;dragY=e.clientY;drawMap()}};
+wrap.onpointerup=()=>{dragX=null;dragY=null};
+wrap.onwheel=e=>{e.preventDefault();zoom=Math.max(1,Math.min(4,zoom-e.deltaY*.001));drawMap()};
+document.getElementById('plus').onclick=()=>{zoom=Math.min(4,zoom+.25);drawMap()};
+document.getElementById('minus').onclick=()=>{zoom=Math.max(1,zoom-.25);drawMap()};
+document.getElementById('reset').onclick=()=>{zoom=1;panX=0;panY=0;drawMap()};
+
+let connectionFilter='identified';
+function isUnidentified(r){const a=String(r.application??'').trim();return !a||/^(unknown|unidentified|n\/?a|none|\?|unknown process)(\b|$)/i.test(a)}
+function displayApp(r){return isUnidentified(r)?'Unidentified process':String(r.application)}
+const helpContent={
+'Overview':['A snapshot of the connections observed on this computer.','Counts reflect what the collector sees during periodic scans, not all packets on your home network.','Use the map and connection list to explore unfamiliar endpoints; a new or distant connection alone is not evidence of a threat.'],
+'Live Traffic Globe':['The flat map plots approximate locations of public remote IP addresses.','Cyan points are observed endpoints. Amber marks the selected connection. Private addresses and locations without coordinates are omitted.','A location may represent a hosting provider or VPN. The map does not prove physical device location or packet direction.'],
+'Live Connections':['Connections currently reported by the operating system at scan time.','Identified shows connections with a reported application name; Unidentified isolates connections without one. Search works within the selected filter.','Unidentified does not mean malicious. Some process details may be inaccessible or disappear before inspection. Select a row for endpoint details.'],
+'Connection History':['Previously recorded connection observations.','Observations count how often a connection was recorded, not how many packets or bytes were transferred. Latest scan ID refers to the database scan record.','Review unexpected destinations over time; frequent observations alone do not indicate a threat.'],
+'Application Intelligence':['Observed network activity grouped by reported application.','Distinct remote endpoints count unique remote addresses recorded for each application. Observations reflect repeated scans.','A high count can be normal for browsers and background services. Investigate unfamiliar programs in context.'],
+'New Destinations':['Remote endpoints recorded in the local monitoring history.','Destinations are first observed by this version; acknowledgment is a review marker, not a safety verdict.','Do not assume every listed destination is newly discovered. Compare against history before drawing conclusions.'],
+'Network Interfaces':['Network interfaces and their reported addresses.','An interface can be physical, virtual, VPN-related, or loopback. Addresses identify local configuration, not remote threats.','Look for unexpected interfaces, but remember legitimate software creates virtual adapters.'],
+'Application Profile':['Observed connection counts and endpoint diversity by application.','This version shows an application summary; detailed Alpha 8/9 profiles have not been fully migrated.','Use the summary as context, not a risk score.'],
+'Destination Intelligence':['Remote endpoint activity aggregated from recorded observations.','Observations indicate frequency of sightings; Applications indicates associated processes.','An unfamiliar IP may be a legitimate cloud service. Geolocation and counts alone are not proof of abuse.'],
+'Behavior Baselines':['Recorded scan timestamps and observed connection counts.','This is a scan-history trend input, not yet a statistical anomaly model. A changing count can be normal.','Compare multiple sessions before treating a spike as meaningful.'],
+'Application Behavior':['Application observation frequency and remote endpoint diversity.','This is a summary view; advanced behavioral deviation detection from earlier Alpha versions is not fully migrated.','Do not interpret a high observation count as a behavioral alert.'],
+'Monitoring Sessions':['Start, end, successful scan count, and state for recorded monitoring sessions.','A session describes monitoring coverage, not continuous packet capture. Pauses and shutdowns affect coverage.','Check gaps before concluding that no connections occurred.'],
+'Settings':['Configuration and runtime information for this isolated build.','Values describe current test behavior. They are informational, not necessarily editable controls.','The service is intended for local access only.']
+};
+function showHelp(btn){const name=btn.dataset.help==='page'?activeView:btn.dataset.help;const box=document.getElementById(btn.getAttribute('aria-controls'));const opening=box.hidden;box.hidden=!opening;btn.setAttribute('aria-expanded',String(opening));if(opening){const parts=helpContent[name]||helpContent.Overview;box.replaceChildren();const labels=['What am I looking at?','How do I interpret it?','What should I know?'];parts.forEach((text,i)=>{const h=document.createElement('h3');h.textContent=labels[i];const p=document.createElement('p');p.textContent=text;box.append(h,p)})}}
+function positionHelp(btn,box){const r=btn.getBoundingClientRect();const w=Math.min(380,window.innerWidth-28);const left=Math.max(14,Math.min(window.innerWidth-w-14,r.left));const below=r.bottom+10;const top=below+Math.min(460,window.innerHeight*.7)>window.innerHeight-12?Math.max(12,r.top-Math.min(460,window.innerHeight*.7)-10):below;box.style.left=left+'px';box.style.top=top+'px'}
+function closeHelp(){document.querySelectorAll('.help-panel').forEach(p=>p.hidden=true);document.querySelectorAll('[data-help]').forEach(b=>b.setAttribute('aria-expanded','false'))}
+document.querySelectorAll('[data-help]').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();const box=document.getElementById(btn.getAttribute('aria-controls'));const wasOpen=!box.hidden;closeHelp();if(!wasOpen){showHelp(btn);positionHelp(btn,box)}}));
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.help-panel')&&!e.target.closest('[data-help]'))closeHelp()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeHelp()});
+window.addEventListener('resize',closeHelp);window.addEventListener('scroll',closeHelp,{passive:true,capture:true});
+document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{connectionFilter=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));render()}));
+
+
+function appBadge(name){const n=String(name||'').toLowerCase();const known=[['onedrive','☁','cloud'],['chrome','◉','chrome'],['edge','e','edge'],['teams','T','teams'],['spotify','♫','spotify'],['firefox','◉','firefox'],['svchost','⊞','windows'],['system','⊞','windows'],['outlook','✉','outlook'],['copilot','✦','copilot'],['github','⌘','github'],['discord','◈','discord'],['steam','◉','steam']];const found=known.find(k=>n.includes(k[0]));const badge=document.createElement('span');badge.className='app-badge '+(found?found[2]:'generic');badge.textContent=found?found[1]:(isUnidentified({application:name})?'?':String(name||'?').slice(0,1).toUpperCase());badge.title=found?'App category symbol (not an official logo)':'Application identifier';return badge}
+function endpointClass(r){const remote=String(r.remote||'');if(remote==='N/A'||remote==='')return 'No remote endpoint';const host=remote.replace(/^\[/,'').split(']')[0];if(host==='::1'||host.startsWith('127.'))return 'Local loopback';if(/^10\.|^192\.168\.|^172\.(1[6-9]|2[0-9]|3[01])\.|^fe80:|^fc[0-9a-f]:|^fd[0-9a-f]:/i.test(host))return 'Private / local network';return 'Public or other endpoint'}
+function pointFor(r){return points.find(p=>p.remote===r.remote)}
+function locationText(r){const p=pointFor(r);return p?[p.city,p.country].filter(Boolean).join(', ')||'Approximate location':endpointClass(r)==='Local loopback'?'Local (loopback)':endpointClass(r)==='No remote endpoint'?'Not applicable':'Not mapped'}
+function statusPill(status){const b=document.createElement('span');const v=String(status||'UNKNOWN').toUpperCase();b.className='status-pill '+(v==='ESTABLISHED'?'good':v==='LISTEN'?'listening':v==='NONE'?'neutral':'other');b.textContent=v;return b}
+function detailField(card,label,value,asStatus=false){const line=document.createElement('div');line.className='detail-line';const k=document.createElement('span');k.textContent=label;const v=document.createElement('span');if(asStatus)v.appendChild(statusPill(value));else v.textContent=value;line.append(k,v);card.appendChild(line)}
+let selectedRecord=null;
+function showDetails(r){selectedRecord=r||null;const box=document.getElementById('details');box.replaceChildren();document.getElementById('full-details').disabled=!r;if(!r){box.textContent='Select a connection below to inspect its details.';return}detailField(box,'Application',displayApp(r));detailField(box,'Remote endpoint',r.remote);detailField(box,'Status',r.status,true);detailField(box,'Location',locationText(r));if(!document.getElementById('details-drawer').hidden)fillFullDetails(r)}
+function fillFullDetails(r){const box=document.getElementById('drawer-content');box.replaceChildren();if(!r){box.textContent='The selected connection is no longer in the live snapshot.';return}detailField(box,'Application',displayApp(r));detailField(box,'Protocol',r.protocol);detailField(box,'Local address',r.local);detailField(box,'Remote address',r.remote);detailField(box,'Status',r.status,true);detailField(box,'Location',locationText(r));detailField(box,'Connection type',endpointClass(r));detailField(box,'Observed scan',lastScanAt?new Date(lastScanAt).toLocaleString():'Not yet available')}
+const detailDrawer=document.getElementById('details-drawer'),detailBackdrop=document.getElementById('details-backdrop');
+function closeDetails(){detailDrawer.hidden=true;detailBackdrop.hidden=true;document.body.classList.remove('drawer-active');document.getElementById('full-details').focus()}
+function openDetails(){if(!selectedRecord)return;fillFullDetails(selectedRecord);detailDrawer.hidden=false;detailBackdrop.hidden=false;document.body.classList.add('drawer-active');document.getElementById('close-details').focus()}
+document.getElementById('full-details').onclick=openDetails;
+document.getElementById('close-details').onclick=closeDetails;
+detailBackdrop.onclick=closeDetails;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!detailDrawer.hidden)closeDetails();if(e.key==='Tab'&&!detailDrawer.hidden){const focusables=[...detailDrawer.querySelectorAll('button:not([disabled])')];if(focusables.length&&e.shiftKey&&document.activeElement===focusables[0]){e.preventDefault();focusables.at(-1).focus()}else if(focusables.length&&!e.shiftKey&&document.activeElement===focusables.at(-1)){e.preventDefault();focusables[0].focus()}}});
+function render(){const q=document.getElementById('search').value.toLowerCase();const filtered=data.filter(r=>(connectionFilter==='all'||(connectionFilter==='unidentified')===isUnidentified(r))&&(Object.values(r).join(' ').toLowerCase().includes(q)||displayApp(r).toLowerCase().includes(q)||locationText(r).toLowerCase().includes(q)));if(sortKey)filtered.sort((a,b)=>sortDirection*compareNatural(sortValue(a,sortKey),sortValue(b,sortKey))||compareNatural(a.key,b.key));const body=document.getElementById('rows');body.replaceChildren();for(const r of filtered){const tr=document.createElement('tr');tr.tabIndex=0;tr.setAttribute('aria-label',displayApp(r)+' '+r.remote);const tdApp=document.createElement('td');const flex=document.createElement('span');flex.className='app-cell';flex.append(appBadge(displayApp(r)),document.createTextNode(displayApp(r)));tdApp.appendChild(flex);tr.appendChild(tdApp);for(const field of ['protocol','local','remote']){const td=document.createElement('td');td.textContent=r[field];tr.appendChild(td)}const loc=document.createElement('td');loc.className='location-cell';loc.textContent=locationText(r);tr.appendChild(loc);const stat=document.createElement('td');stat.appendChild(statusPill(r.status));tr.appendChild(stat);const observed=document.createElement('td');observed.className='observed-cell';observed.textContent=lastScanAt?new Date(lastScanAt).toLocaleTimeString():'—';observed.title='Time of the most recent successful snapshot; not the connection establishment time';tr.appendChild(observed);const select=()=>{selectedKey=r.key;selectedRemote=r.remote;focusRemote(r.remote);showDetails(r);render()};tr.onclick=select;tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select()}};if(r.key===selectedKey)tr.classList.add('selected');body.appendChild(tr)}if(!filtered.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.className='muted';td.textContent='No connections match this filter or search.';tr.appendChild(td);body.appendChild(tr)}}
+let sortKey=null,sortDirection=1;
+function sortValue(r,key){if(key==='location')return locationText(r);if(key==='observed')return lastScanAt||'';if(key==='application')return displayApp(r);return String(r[key]??'')}
+function compareNatural(a,b){return String(a).localeCompare(String(b),undefined,{numeric:true,sensitivity:'base'})}
+function setSort(key){if(sortKey===key)sortDirection=sortDirection===1?-1:1;else{sortKey=key;sortDirection=1}updateSortHeaders();render()}
+function updateSortHeaders(){document.querySelectorAll('th[data-sort]').forEach(th=>{const active=th.dataset.sort===sortKey;th.setAttribute('aria-sort',active?(sortDirection===1?'ascending':'descending'):'none');th.querySelector('.sort-arrow').textContent=active?(sortDirection===1?'▲':'▼'):'↕'})}
+document.querySelectorAll('[data-sort-button]').forEach(b=>b.addEventListener('click',()=>setSort(b.dataset.sortButton)));
+let lastScanAt=null;document.getElementById('search').oninput=render;async function update(){try{const res=await fetch('/api/state',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const j=await res.json();data=j.connections;lastScanAt=j.last_scan_at||null;if(selectedKey&&!data.some(r=>r.key===selectedKey)){selectedKey=null;selectedRemote=null;showDetails(null);document.getElementById('geo-hint').textContent='Previously selected connection is no longer in the live snapshot.'}document.getElementById('count').textContent=data.length;document.getElementById('known-count').textContent=data.filter(r=>!isUnidentified(r)).length;document.getElementById('unknown-count').textContent=data.filter(isUnidentified).length;document.getElementById('all-count').textContent=data.length;document.getElementById('apps').textContent=j.applications;document.getElementById('dest').textContent=j.destinations;document.getElementById('scans').textContent=j.scans;points=j.locations||[];document.getElementById('geo-status').textContent=j.geoip_source+' • '+points.length+' mapped endpoints';if(selectedKey){const current=data.find(r=>r.key===selectedKey);if(current)showDetails(current)}drawMap();document.getElementById('status').textContent=j.error?'Scan error: '+j.error:(j.running?'● Monitoring active':'● Paused');document.getElementById('pause').textContent=j.running?'Pause monitoring':'Resume monitoring';render()}catch(e){document.getElementById('status').textContent='Connection error: '+e.message}}document.getElementById('pause').onclick=async()=>{await fetch('/api/toggle',{method:'POST'});update()};update();setInterval(update,5000);
+function focusRemote(remote){
+ const point=points.find(x=>x.remote===remote);
+ if(point){zoom=Math.max(zoom,1.4);panX=-(point.lon/360)*earth.width*zoom;panY=(point.lat/180)*earth.height*zoom;
+  document.getElementById('geo-hint').textContent=`Selected: ${point.country} (approximate). The amber marker identifies the selected endpoint, not a packet route.`}
+ else{document.getElementById('geo-hint').textContent='No verified geographic coordinates for this endpoint.'}
+ drawMap();
+}
+  const mapImage = new Image();
+  mapImage.src = 'world-map.png';
+  mapImage.onload = () => drawMap();
+  function drawMap(){
+    const c=earth,ctx=c.getContext('2d'),W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#071a31';ctx.fillRect(0,0,W,H);
+    ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
+    ctx.translate(W/2+panX,H/2+panY);ctx.scale(zoom,zoom);ctx.translate(-W/2,-H/2);
+    if(mapImage.complete && mapImage.naturalWidth){ctx.drawImage(mapImage,0,0,W,H)}
+    visible=[];
+    for(const item of points){
+      const x=W/2+(item.lon/360)*W*zoom+panX;
+      const y=H/2-(item.lat/180)*H*zoom+panY;
+      if(x<0||x>W||y<0||y>H)continue;
+      visible.push({x,y,item});
+    }
+    ctx.restore();
+    for(const q of visible){
+      const selected=q.item.remote===selectedRemote;
+      ctx.beginPath();ctx.arc(q.x,q.y,selected?8:4,0,Math.PI*2);
+      ctx.fillStyle=selected?'#ffbb70':'#58ecf1';ctx.shadowColor=selected?'#ffbd70':'#4feaff';ctx.shadowBlur=selected?22:10;ctx.fill();ctx.shadowBlur=0;
+      if(selected){ctx.beginPath();ctx.arc(q.x,q.y,14,0,Math.PI*2);ctx.strokeStyle='#ffd395';ctx.lineWidth=2;ctx.stroke()}
+    }
+  }
+earth.addEventListener('click',e=>{const b=earth.getBoundingClientRect(),x=(e.clientX-b.left)*earth.width/b.width,y=(e.clientY-b.top)*earth.height/b.height;const hit=visible.find(q=>Math.hypot(q.x-x,q.y-y)<15);if(hit){selectedRemote=hit.item.remote;selectedKey=null;const matching=data.find(r=>r.remote===hit.item.remote);if(matching){selectedKey=matching.key;showDetails(matching);render()}else document.getElementById('details').textContent='Mapped endpoint: '+hit.item.remote;drawMap()}});
+drawMap();
+let activeView='Overview',dashboardData=null;
+const pages={
+ 'Connection History':{cols:['Application','Protocol','Local','Remote','Status','First Seen','Last Seen','Observations'],key:'history'},
+ 'Application Intelligence':{cols:['Application','Destinations','Observations','Distinct Remotes','First Seen','Last Seen'],key:'apps'},
+ 'New Destinations':{cols:['Application','Remote Endpoint','First Seen','Last Seen','Observations','Acknowledged'],key:'destinations'},
+ 'Network Interfaces':{cols:['Interface','Addresses'],key:'interfaces'},
+ 'Application Profile':{cols:['Application','Destinations','Observations','Distinct Remotes','First Seen','Last Seen'],key:'apps'},
+ 'Destination Intelligence':{cols:['Remote Endpoint','Applications','Observations','First Seen','Last Seen'],key:'destination_intelligence'},
+ 'Behavior Baselines':{cols:['Date (UTC)','Scans','Average Connections','Minimum','Maximum'],key:'baselines'},
+ 'Application Behavior':{cols:['Application','Remote Endpoint','Observations','Application Scans','Destination Scans','Observation Rate'],key:'behavior'},
+ 'Monitoring Sessions':{cols:['Started','Ended','Successful Scans','Status','Active Seconds','Last Successful Scan'],key:'sessions'},
+ 'Settings':{cols:['Setting','Value'],key:'settings'}
+};
+function selectView(name){
+ activeView=name;closeHelp();document.getElementById('help-page').hidden=true;document.querySelector('[data-help="page"]').setAttribute('aria-expanded','false');
+ document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+ const overview=name==='Overview';
+ document.getElementById('overview').classList.toggle('hide',!overview);
+ document.getElementById('page').classList.toggle('hide',overview);
+ if(name==='Live Connections')document.getElementById('search').focus();
+ if(!overview)renderPage();
+}
+function renderPage(){
+ const spec=pages[activeView];if(!spec)return;
+ document.getElementById('page-title').textContent=activeView;document.getElementById('protection-panel').classList.toggle('hide',activeView!=='Settings');if(activeView==='Settings')refreshProtection();
+ const info=document.getElementById('page-info');
+ info.textContent=activeView==='Application Behavior'?'Observation rate = destination scans / application scans; not a risk score.':activeView==='Behavior Baselines'?'Daily scan aggregates; not a statistical anomaly detector.':activeView==='Connection History'?'First seen is first observed by this version; earlier raw scans are retained but not backfilled.':'';
+ let rows=spec.key==='settings'?[['Scan interval','5 seconds (simulated)'],['Storage','Simulated in browser memory'],['Geolocation','Simulated approximate coordinates'],['Network exposure','None: browser-only simulation']]:dashboardData?.[spec.key]||[];
+ if(spec.key==='behavior')rows=rows.map(r=>[...r, r[3]?((r[4]/r[3])*100).toFixed(1)+'%':'Insufficient history']);
+ const head=document.getElementById('page-head'),body=document.getElementById('page-body');head.replaceChildren();body.replaceChildren();
+ const tr=document.createElement('tr');for(const col of spec.cols){const th=document.createElement('th');th.textContent=col;tr.appendChild(th)}head.appendChild(tr);
+ for(const row of rows){const line=document.createElement('tr');for(const [i,cell] of row.entries()){const td=document.createElement('td');td.textContent=cell;if(spec.key==='destinations'&&i===5&&!cell){const b=document.createElement('button');b.textContent='Acknowledge';b.onclick=async()=>{await fetch('/api/destinations/acknowledge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({application:row[0],remote:row[1]})});updatePages()};td.replaceChildren(b)}line.appendChild(td)}body.appendChild(line)}
+ if(!rows.length){const line=document.createElement('tr'),td=document.createElement('td');td.colSpan=spec.cols.length;td.className='empty';td.textContent='No observations recorded yet.';line.appendChild(td);body.appendChild(line)}
+}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>selectView(b.dataset.view)));
+async function updatePages(){try{const res=await fetch('/api/dashboard',{cache:'no-store'});if(res.ok){dashboardData=await res.json();if(pages[activeView])renderPage()}}catch(e){console.error('Dashboard data unavailable',e)}}
+const drawer=document.getElementById('drawer'),menu=document.getElementById('menu-toggle');
+menu.onclick=()=>{const open=drawer.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕ Close menu':'☰ Menu'};
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>{drawer.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰ Menu'}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){drawer.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰ Menu'}});
+selectView('Overview');updatePages();setInterval(updatePages,5000);
+fetch('/land.json').then(r=>r.json()).then(v=>{land=v;drawMap()}).catch(console.error);
+async function refreshProtection(){try{const r=await fetch('/api/protection/status');const x=await r.json();document.getElementById('protection-status').textContent=`Database: ${x.healthy?'Healthy':'Attention required'} | Verified backup files: ${x.backup_count} | Last backup: ${x.last_backup||'None'} | Automatic backup due: ${x.due?'Yes':'No'} | Directory: ${x.backup_directory}`;document.getElementById('protection-history').textContent=x.backups.map(b=>b.name).join(' • ')||'No backups yet';}catch(e){document.getElementById('protection-status').textContent='Backup status unavailable: '+e.message;}}
+document.querySelectorAll('[data-protect]').forEach(b=>b.addEventListener('click',async()=>{const result=document.getElementById('protection-result');result.textContent='Working...';b.disabled=true;try{const r=await fetch('/api/protection/'+b.dataset.protect,{method:'POST'});const x=await r.json();result.textContent=x.ok?'Success: '+JSON.stringify(x.result):'Error: '+x.error;await refreshProtection();}catch(e){result.textContent='Error: '+e.message;}finally{b.disabled=false;}}));
+
+</script></html>
