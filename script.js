@@ -1,78 +1,89 @@
-const navbar = document.querySelector(".navbar");
-const logo = document.querySelector(".logo");
-const navLinks = document.querySelector(".nav-links");
+/* ==================================
+   FLUID RIGHT-ANCHORED NAVIGATION
+================================== */
 
-const scrollDistance = 250;
+const navbar = document.querySelector(".navbar");
+const logo = navbar?.querySelector(".logo");
+const navLinks = navbar?.querySelector(".nav-links");
 
 let ticking = false;
 
 function updateNavbar() {
     if (!navbar || !logo || !navLinks) return;
 
-    // Keep the mobile navigation expanded.
+    // Keep mobile navigation fully expanded.
     if (window.innerWidth <= 768) {
         navbar.style.removeProperty("--nav-width");
         navbar.style.removeProperty("--logo-width");
-        navbar.style.setProperty("--scroll-progress", 0);
+        navbar.style.setProperty("--scroll-progress", "0");
         return;
     }
 
-    // Calculate scroll progress between 0 and 1.
-    const progress = Math.min(
-        Math.max(window.scrollY / scrollDistance, 0),
-        1
+    // Calculate progress across the entire page.
+    const scrollableHeight = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        0
     );
 
-    // Measure the available desktop width.
+    const progress = scrollableHeight > 0
+        ? Math.min(Math.max(window.scrollY / scrollableHeight, 0), 1)
+        : 0;
+
+    // Match the CSS right-side positioning.
+    const rightMargin = 40;
+
+    // Full navbar width.
     const expandedWidth = Math.min(
-        window.innerWidth - 80,
+        window.innerWidth - rightMargin * 2,
         1200
     );
 
-    // Measure the space needed for navigation links.
-    const compactWidth = navLinks.scrollWidth + 50;
+    // Measure the actual content widths.
+    const logoWidth = logo.scrollWidth;
+    const linksWidth = navLinks.scrollWidth;
 
-    // Interpolate between expanded and compact widths.
+    // Account for navbar padding, gap, and borders.
+    const horizontalPadding = 48;
+    const contentGap = 24;
+    const borders = 2;
+
+    // Never contract smaller than the content.
+    const compactWidth =
+        logoWidth +
+        linksWidth +
+        horizontalPadding +
+        contentGap +
+        borders;
+
+    // Smoothly interpolate navbar width.
     const currentWidth =
         expandedWidth -
         (expandedWidth - compactWidth) * progress;
 
-    // Measure the full name without clipping.
-  const fullLogoWidth = Math.max(
-    logo.scrollWidth,
-    logo.scrollWidth + 0
-);
-
-    // Gradually compress the logo.
-    const currentLogoWidth =
-        fullLogoWidth * (1 - progress);
-
-    // Apply the calculated values.
+    // Update CSS variables.
     navbar.style.setProperty(
         "--nav-width",
-        `${currentWidth}px`
-    );
-
-    navbar.style.setProperty(
-        "--logo-width",
-        `${currentLogoWidth}px`
+        `${Math.max(compactWidth, currentWidth)}px`
     );
 
     navbar.style.setProperty(
         "--scroll-progress",
-        progress
+        String(progress)
     );
+
+    // Remove the old logo compression variable.
+    navbar.style.removeProperty("--logo-width");
 }
 
 function requestNavbarUpdate() {
-    if (!ticking) {
-        window.requestAnimationFrame(() => {
-            updateNavbar();
-            ticking = false;
-        });
+    if (ticking) return;
 
-        ticking = true;
-    }
+    ticking = true;
+
+    window.requestAnimationFrame(() => {
+        updateNavbar();
+        ticking = false;
+    });
 }
 
 window.addEventListener(
@@ -86,20 +97,37 @@ window.addEventListener(
     requestNavbarUpdate
 );
 
+window.addEventListener(
+    "load",
+    requestNavbarUpdate
+);
+
 updateNavbar();
+
+
 /* ==================================
    EXPANDABLE CONTACT FORM
 ================================== */
 
-const contactExpandable = document.getElementById("contactExpandable");
-const contactToggle = document.getElementById("contactToggle");
-const contactFormPanel = document.getElementById("contactFormPanel");
+const contactExpandable =
+    document.getElementById("contactExpandable");
+
+const contactToggle =
+    document.getElementById("contactToggle");
+
+const contactFormPanel =
+    document.getElementById("contactFormPanel");
 
 if (contactExpandable && contactToggle && contactFormPanel) {
 
+    // Ensure initial accessibility state is correct.
+    contactFormPanel.inert =
+        !contactExpandable.classList.contains("open");
+
     contactToggle.addEventListener("click", () => {
 
-        const isOpen = contactExpandable.classList.toggle("open");
+        const isOpen =
+            contactExpandable.classList.toggle("open");
 
         contactToggle.setAttribute(
             "aria-expanded",
@@ -107,7 +135,84 @@ if (contactExpandable && contactToggle && contactFormPanel) {
         );
 
         contactFormPanel.inert = !isOpen;
-
     });
+}
+/* ==================================
+   CONTACT FORM AJAX SUBMISSION
+================================== */
 
+const portfolioContactForm =
+    document.getElementById("portfolioContactForm");
+
+const contactStatus =
+    document.getElementById("contactStatus");
+
+if (portfolioContactForm && contactStatus) {
+
+    const submitButton =
+        portfolioContactForm.querySelector(
+            'button[type="submit"]'
+        );
+
+    portfolioContactForm.addEventListener(
+        "submit",
+        async function (event) {
+
+            event.preventDefault();
+
+            if (!portfolioContactForm.reportValidity()) {
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Sending...";
+
+            contactStatus.hidden = true;
+            contactStatus.className = "contact-status";
+            contactStatus.textContent = "";
+
+            try {
+
+                const response = await fetch(
+                    portfolioContactForm.action,
+                    {
+                        method: "POST",
+                        body: new FormData(portfolioContactForm),
+                        headers: {
+                            "Accept": "application/json"
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Submission failed");
+                }
+
+                // Confirm successful submission
+                contactStatus.textContent =
+                    "✓ Message Submitted Successfully";
+
+                contactStatus.classList.add("success");
+                contactStatus.hidden = false;
+
+                // Clear submitted fields
+                portfolioContactForm.reset();
+
+            } catch (error) {
+
+                contactStatus.textContent =
+                    "Unable to send your message. Please try again.";
+
+                contactStatus.classList.add("error");
+                contactStatus.hidden = false;
+
+            } finally {
+
+                submitButton.disabled = false;
+                submitButton.textContent = "Send Message";
+
+            }
+
+        }
+    );
 }
